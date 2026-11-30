@@ -74,15 +74,16 @@
       font-family: 'Noto Serif Bengali', serif;
     }
 
-    /* Hidden Offscreen Container for Background Audio Playback */
-    #hidden-audio-engine-wrapper {
-      opacity: 0;
-      pointer-events: none;
+    /* Smooth Viewport-Safe Background Audio Container (Prevents Offscreen/1x1 Stutter) */
+    #smooth-audio-engine-wrapper {
       position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 1px;
-      height: 1px;
+      right: 12px;
+      bottom: 12px;
+      width: 320px;
+      height: 180px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: 1;
       overflow: hidden;
     }
 
@@ -211,8 +212,8 @@
 </head>
 <body class="antialiased selection:bg-amberGold-400 selection:text-velvet-950">
 
-  <!-- Hidden Offscreen YouTube Audio Player Container (Not visually displayed on screen) -->
-  <div id="hidden-audio-engine-wrapper" aria-hidden="true">
+  <!-- Smooth Viewport-Safe Hidden Audio Engine Container -->
+  <div id="smooth-audio-engine-wrapper" aria-hidden="true">
     <div id="yt-player-container"></div>
   </div>
 
@@ -246,7 +247,7 @@
   </div>
 
   <!-- ==================== TV FRAME CONTAINER ==================== -->
-  <div class="max-w-[1440px] mx-auto px-2 sm:px-5 lg:px-8 py-4 sm:py-7">
+  <div class="max-w-[1440px] mx-auto px-2 sm:px-5 lg:px-8 py-4 sm:py-7 relative z-10">
     <div id="tv-outer-frame" class="tv-bezel rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-5 lg:p-6">
 
       <!-- TV Top Status Strip -->
@@ -258,7 +259,7 @@
           <span class="hidden sm:inline">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার নিবন্ধিত জাতীয় সংবাদমাধ্যম</span>
         </div>
         <div class="flex items-center gap-3">
-          <span class="text-emerald-400 font-bold">● BACKGROUND AUDIO &amp; PORTAL LIVE</span>
+          <span class="text-emerald-400 font-bold">● SMOOTH AUDIO &amp; PORTAL LIVE</span>
           <span id="tv-clock-display" class="font-mono text-amberGold-300 font-bold">১৯:০৫:০০</span>
         </div>
       </div>
@@ -1164,8 +1165,9 @@
     updateTvClock();
     setInterval(updateTvClock, 1000);
 
-    // ==================== 1. HIDDEN BACKGROUND YOUTUBE AUDIO ENGINE ====================
+    // ==================== 1. SMOOTH BACKGROUND YOUTUBE AUDIO ENGINE ====================
     let ytPlayer = null;
+    let playerReady = false;
     let userInteractedForAudio = false;
     const statusBadge = document.getElementById('audio-status-badge');
     const forceSoundBtn = document.getElementById('force-sound-btn');
@@ -1176,7 +1178,7 @@
     }
 
     function applyAudioState() {
-      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
+      if (!playerReady || !ytPlayer || typeof ytPlayer.unMute !== 'function') return;
       try {
         ytPlayer.unMute();
         ytPlayer.setVolume(100);
@@ -1187,16 +1189,15 @@
       } catch (e) {}
     }
 
-    function ensureBackgroundAudioPlayback() {
-      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
+    function resumeIfPaused() {
+      if (!playerReady || !ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
       try {
         const state = ytPlayer.getPlayerState();
-        if (state !== YT.PlayerState.PLAYING) {
+        if (state === YT.PlayerState.PAUSED || state === YT.PlayerState.ENDED || state === YT.PlayerState.CUED) {
           ytPlayer.playVideo();
         }
-        applyAudioState();
-        if (!userInteractedForAudio) {
-          updateSoundBadge(false);
+        if (userInteractedForAudio) {
+          applyAudioState();
         }
       } catch (e) {}
     }
@@ -1204,11 +1205,11 @@
     window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player('yt-player-container', {
         videoId: 'Zz_A4x22pPE',
-        width: '1',
-        height: '1',
+        width: '320',
+        height: '180',
         playerVars: {
           autoplay: 1,
-          mute: 0,
+          mute: 1,
           loop: 1,
           playlist: 'Zz_A4x22pPE',
           controls: 0,
@@ -1218,22 +1219,23 @@
         },
         events: {
           onReady: function (event) {
+            playerReady = true;
             try {
-              event.target.unMute();
-              event.target.setVolume(100);
+              event.target.mute();
               event.target.playVideo();
             } catch (e) {}
-            setTimeout(ensureBackgroundAudioPlayback, 400);
           },
           onStateChange: function (event) {
-            if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED || event.data === YT.PlayerState.CUED) {
+            if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
               setTimeout(() => {
                 try {
                   event.target.playVideo();
-                  applyAudioState();
+                  if (userInteractedForAudio) {
+                    applyAudioState();
+                  }
                 } catch (e) {}
-              }, 200);
-            } else if (event.data === YT.PlayerState.PLAYING) {
+              }, 250);
+            } else if (event.data === YT.PlayerState.PLAYING && userInteractedForAudio) {
               applyAudioState();
             }
           }
@@ -1241,18 +1243,25 @@
       });
     };
 
-    // Watchdog keeps background player running without pause
-    setInterval(ensureBackgroundAudioPlayback, 1500);
+    // Light check every 5s without interrupting smooth buffering
+    setInterval(resumeIfPaused, 5000);
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
-        setTimeout(ensureBackgroundAudioPlayback, 300);
+        setTimeout(resumeIfPaused, 350);
       }
     });
 
     function unlockAudioOnInteraction() {
       userInteractedForAudio = true;
-      ensureBackgroundAudioPlayback();
+      if (playerReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+            ytPlayer.playVideo();
+          }
+        } catch (e) {}
+      }
+      applyAudioState();
     }
 
     if (forceSoundBtn) {
