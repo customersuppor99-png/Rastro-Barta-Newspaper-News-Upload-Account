@@ -61,7 +61,11 @@
   <style>
     body {
       font-family: 'Hind Siliguri', sans-serif;
-      background: linear-gradient(180deg, #F4F7FC 0%, #EEF2F9 50%, #F8FAFD 100%);
+      background-color: #F4F7FC;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(212, 160, 23, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 35%, rgba(23, 35, 74, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 25% 85%, rgba(220, 38, 38, 0.05) 0%, transparent 40%);
       color: #0A1024;
       overflow-x: hidden;
     }
@@ -70,16 +74,18 @@
       font-family: 'Noto Serif Bengali', serif;
     }
 
-    /* Rich Multi-Layered Royal Velvet & Gold Gradient Background */
+    /* Rich Multi-Layered Royal Velvet & Journalism Backdrop */
     .hero-velvet {
       background-color: #070C1E;
       background-image:
+        linear-gradient(135deg, rgba(7, 12, 30, 0.94) 0%, rgba(14, 22, 48, 0.88) 55%, rgba(7, 11, 25, 0.96) 100%),
+        url('https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQBE--dH2mioebzU9VK2w4h7HiJEcrNbC7VQADfuEO9Gg0A-ShQSsiMA99fXSHiAb14F3kaq6j0v2A3KJs'),
         radial-gradient(circle at 80% 18%, rgba(235, 194, 56, 0.24) 0%, transparent 45%),
         radial-gradient(circle at 18% 78%, rgba(56, 97, 214, 0.34) 0%, transparent 52%),
-        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.14) 0%, transparent 55%),
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      background-size: cover, cover, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      background-position: center, center, center, center, 0 0, 0 0;
     }
 
     /* Continuous Lighting & Shimmer Apply Button */
@@ -100,9 +106,9 @@
       left: -75%;
       width: 50%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent);
       transform: rotate(22deg);
-      animation: lightBeamSweep 2.2s ease-in-out infinite;
+      animation: lightBeamSweep 2.1s ease-in-out infinite;
     }
 
     @keyframes goldGradientShift {
@@ -120,17 +126,17 @@
     @keyframes applyFloatGlow {
       0%, 100% {
         transform: translateY(0px) scale(1);
-        box-shadow: 0 0 18px rgba(248, 220, 120, 0.65), 0 10px 28px rgba(212, 160, 23, 0.45);
+        box-shadow: 0 0 20px rgba(248, 220, 120, 0.7), 0 10px 28px rgba(212, 160, 23, 0.5);
       }
       50% {
         transform: translateY(-7px) scale(1.03);
-        box-shadow: 0 0 36px rgba(252, 227, 138, 0.95), 0 18px 42px rgba(212, 160, 23, 0.72);
+        box-shadow: 0 0 38px rgba(252, 227, 138, 0.98), 0 18px 42px rgba(212, 160, 23, 0.78);
       }
     }
 
     .btn-apply-glow:hover {
       transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 0 42px rgba(252, 227, 138, 1), 0 20px 45px rgba(212, 160, 23, 0.85);
+      box-shadow: 0 0 44px rgba(252, 227, 138, 1), 0 20px 45px rgba(212, 160, 23, 0.9);
     }
 
     /* Sample Stamp */
@@ -180,19 +186,19 @@
               দৈনিক রাষ্ট্র বার্তা
             </span>
             <p class="text-[11px] sm:text-xs text-amberGold-300 font-medium tracking-wide">
-              সত্য, বস্তুনিষ্ঠতা ও জনস্বার্থে সাংবাদিকতা
+              জাতীয় সাংবাদিক প্রতিনিধি নিয়োগ পোর্টাল
             </p>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-silk-100">
-          <a href="#home" class="hover:text-amberGold-300 transition-colors">হোম & ভিডিও</a>
+          <a href="#home" class="hover:text-amberGold-300 transition-colors">নিয়োগ পোর্টাল ও ভিডিও</a>
           <a href="#id-card-section" class="hover:text-amberGold-300 transition-colors">ID Card নমুনা</a>
           <a href="#media-law" class="hover:text-amberGold-300 transition-colors">মিডিয়া আইন ও সুরক্ষা</a>
           <a href="#benefits" class="hover:text-amberGold-300 transition-colors">সুযোগ-সুবিধা</a>
           <a href="#ai-newsroom" class="hover:text-amberGold-300 transition-colors">AI নিউজরুম</a>
-          <a href="#process" class="hover:text-amberGold-300 transition-colors">আবেদন প্রক্রিয়া</a>
+          <a href="#process" class="hover:text-amberGold-300 transition-colors">আবেদন ফর্ম গাইড</a>
         </nav>
 
         <!-- Header Action Button (#1) + Mobile Menu -->
@@ -212,7 +218,7 @@
 
     <!-- Mobile Navigation -->
     <div id="mobile-menu" class="hidden lg:hidden bg-velvet-950 border-t border-amberGold-400/25 px-4 pt-3 pb-5 space-y-2">
-      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">হোম & ভিডিও বার্তা</a>
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">নিয়োগ পোর্টাল ও ভিডিও</a>
       <a href="#id-card-section" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">সাংবাদিক ID Card নমুনা</a>
       <a href="#media-law" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">মিডিয়া আইন ও আইনি সুরক্ষা</a>
       <a href="#benefits" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">সাংবাদিক সুযোগ-সুবিধা</a>
@@ -221,29 +227,49 @@
     </div>
   </header>
 
-  <!-- ==================== 2. HERO SECTION WITH AUTO-PLAYING SOUND VIDEO & LIGHTING APPLY CTA ==================== -->
+  <!-- ==================== 2. HERO SECTION WITH CONTINUOUS AUTO-PLAY VIDEO & RECRUITMENT BANNER ==================== -->
   <section id="home" class="hero-velvet text-white pt-8 pb-16 sm:pt-12 sm:pb-24 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Explicit Journalist Recruitment Portal Banner -->
+      <div class="max-w-4xl mx-auto mb-6">
+        <div class="bg-amberGold-400/15 border-2 border-amberGold-400 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md shadow-neon-gold">
+          <p class="text-amberGold-300 font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-1">
+            ★ অফিসিয়াল সাংবাদিক প্রতিনিধি নিয়োগ ফর্ম পোর্টাল ★
+          </p>
+          <p class="text-white font-bold text-base sm:text-xl leading-snug">
+            এটি <span class="text-amberGold-300 underline decoration-amberGold-400">দৈনিক রাষ্ট্র বার্তা</span>-এর সাংবাদিক নিয়োগ আবেদন ফর্মের মূল পোর্টাল — জেলা, উপজেলা ও ইউনিয়ন পর্যায়ে প্রতিনিধি নিয়োগ চলছে!
+          </p>
+        </div>
+      </div>
       
-      <!-- Top Auto-Playing YouTube Video Box -->
+      <!-- Top Continuous Auto-Playing YouTube Video Box -->
       <div class="max-w-4xl mx-auto mb-8">
-        <div class="bg-velvet-800/85 backdrop-blur-md border-2 border-amberGold-400/60 rounded-3xl p-3 sm:p-4 shadow-2xl">
+        <div class="bg-velvet-800/90 backdrop-blur-md border-2 border-amberGold-400/70 rounded-3xl p-3 sm:p-4 shadow-2xl">
           <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
               <span class="text-amberGold-300 font-bold text-xs sm:text-sm tracking-wide">
-                দৈনিক রাষ্ট্র বার্তা — বিশেষ নিয়োগ ও পরিচিতি ভিডিও
+                দৈনিক রাষ্ট্র বার্তা — সাংবাদিক নিয়োগ নির্দেশিকা ও পরিচিতি ভিডিও (অবিরাম চালু)
               </span>
             </div>
-            <span id="audio-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-xs">
-              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-              <span>অটো সাউন্ড সক্রিয়</span>
-            </span>
+            <div class="flex items-center gap-2">
+              <button id="force-sound-btn" type="button"
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberGold-400 text-velvet-950 font-extrabold text-xs shadow hover:bg-amberGold-300 transition">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span id="audio-status-badge">সাউন্ড চালু করুন / সক্রিয়</span>
+              </button>
+            </div>
           </div>
 
           <!-- 16:9 YouTube Player Container -->
           <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-inner">
             <div id="yt-player-container" class="w-full h-full"></div>
+          </div>
+
+          <div class="mt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-silk-100/90">
+            <span>ভিডিওটি নিজে থেকে থামলে বা মিউট থাকলে সিস্টেম স্বয়ংক্রিয়ভাবে পুনরায় চালু ও সাউন্ড সক্রিয় করবে।</span>
+            <span class="text-emerald-300 font-bold">● কন্টিনিউয়াস মোড সক্রিয়</span>
           </div>
         </div>
 
@@ -252,12 +278,12 @@
           <a href="https://forms.gle/ipdv2jRRCBfCdaKb7" target="_blank" rel="noopener noreferrer"
              class="btn-apply-glow w-full sm:w-auto inline-flex items-center justify-center gap-3.5 px-9 sm:px-12 py-4 sm:py-5 rounded-2xl font-extrabold text-xl sm:text-2xl border-2 border-amberGold-200 tracking-wide">
             <i data-lucide="file-check-2" class="w-7 h-7 stroke-[2.6] relative z-10"></i>
-            <span class="relative z-10">চূড়ান্ত আবেদন জমা দিন</span>
+            <span class="relative z-10">সাংবাদিক নিয়োগ আবেদন ফর্ম পূরণ করুন</span>
             <i data-lucide="arrow-right-circle" class="w-6 h-6 stroke-[2.5] relative z-10"></i>
           </a>
           <p class="text-amberGold-200 text-xs sm:text-sm font-semibold mt-3 flex items-center justify-center gap-1.5">
             <i data-lucide="sparkles" class="w-4 h-4 text-amberGold-400"></i>
-            <span>সরাসরি অফিসিয়াল Google Form-এ আবেদন জমা দিতে ওপরের বাটনে ক্লিক করুন</span>
+            <span>সরাসরি অফিসিয়াল Google Form-এ আবেদন জমা দিতে ওপরের আলোকিত বাটনে ক্লিক করুন</span>
           </p>
         </div>
       </div>
@@ -273,7 +299,7 @@
             </div>
             <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ruby-600 text-white text-xs font-bold shadow">
               <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-              <span>আসন্ন ইউপি নির্বাচন বিশেষ নিয়োগ</span>
+              <span>আসন্ন ইউপি নির্বাচন ও সারাদেশে বিশেষ নিয়োগ</span>
             </div>
           </div>
 
@@ -307,28 +333,48 @@
         </div>
       </div>
 
-      <!-- Main Headline & Intro -->
-      <div class="text-center max-w-4xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.18] tracking-tight text-white mb-5">
-          আপনিও যুক্ত হোন <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberGold-200 via-amberGold-400 to-amberGold-500">দৈনিক রাষ্ট্র বার্তার</span> সাংবাদিক পরিবারে!
-        </h1>
-        
-        <p class="text-base sm:text-xl text-silk-100/90 leading-relaxed mb-7 max-w-3xl mx-auto">
-          গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক নিবন্ধিত দৈনিক রাষ্ট্র বার্তার সঙ্গে আধুনিক প্রযুক্তিনির্ভর সাংবাদিকতার নতুন যাত্রায় আপনাকে স্বাগতম। আসন্ন ইউনিয়ন পরিষদ (ইউপি) নির্বাচনসহ সারাদেশে মাঠপর্যায়ে সংবাদ সংগ্রহ ও পরিবেশনার জন্য আগ্রহী সাংবাদিক প্রতিনিধি যুক্ত করার উদ্যোগ নেওয়া হয়েছে।
-        </p>
-
-        <div class="bg-velvet-800/80 border-l-4 border-amberGold-400 p-4 sm:p-5 rounded-r-2xl mb-8 text-left max-w-3xl mx-auto">
-          <p class="text-silk-50 text-sm sm:text-base leading-relaxed">
-            <strong class="text-amberGold-300">অভিনন্দন বার্তা:</strong> দৈনিক রাষ্ট্র বার্তার সাংবাদিক প্রতিনিধি হওয়ার আগ্রহ প্রকাশ করার জন্য আপনাকে আন্তরিক অভিনন্দন ও শুভেচ্ছা। আবেদন যাচাই ও অনুমোদনের পর আপনার নামে <strong class="text-amberGold-300">QR-ভেরিফায়েড সাংবাদিক পরিচয়পত্র (ID Card)</strong>, <strong class="text-amberGold-300">গুরুত্বপূর্ণ প্রাতিষ্ঠানিক ডকুমেন্ট</strong> এবং <strong class="text-amberGold-300">সংবাদপত্রের অনলাইন অ্যাকাউন্ট</strong> প্রদান ও ব্যবহারের নির্দেশনা দেওয়া হবে।
+      <!-- Main Headline, Journalist Visual & Intro -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
+        <div class="lg:col-span-8 text-center lg:text-left">
+          <h1 class="text-3xl sm:text-5xl lg:text-[48px] font-extrabold leading-[1.18] tracking-tight text-white mb-5">
+            আপনিও যুক্ত হোন <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberGold-200 via-amberGold-400 to-amberGold-500">দৈনিক রাষ্ট্র বার্তার</span> সাংবাদিক পরিবারে!
+          </h1>
+          
+          <p class="text-base sm:text-xl text-silk-100/90 leading-relaxed mb-6">
+            গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক নিবন্ধিত <strong>দৈনিক রাষ্ট্র বার্তা</strong>-এর সাংবাদিক নিয়োগ পোর্টালে আপনাকে স্বাগতম। মাঠপর্যায়ে সত্য, বস্তুনিষ্ঠ ও জনস্বার্থসংশ্লিষ্ট সংবাদ সংগ্রহের জন্য আগ্রহী সংবাদকর্মী ও প্রতিনিধিদের কাছ থেকে আবেদন আহ্বান করা হচ্ছে।
           </p>
+
+          <div class="bg-velvet-800/85 border-l-4 border-amberGold-400 p-4 sm:p-5 rounded-r-2xl mb-6 text-left">
+            <p class="text-silk-50 text-sm sm:text-base leading-relaxed">
+              <strong class="text-amberGold-300">প্রতিনিধিদের প্রতি বার্তা:</strong> এই পেজটি একটি পূর্ণাঙ্গ <strong>সাংবাদিক নিয়োগ ও ফর্ম গাইড পোর্টাল</strong>। আবেদন যাচাই ও অনুমোদনের পর আপনার নামে <strong class="text-amberGold-300">QR-ভেরিফায়েড সাংবাদিক পরিচয়পত্র (ID Card)</strong>, <strong class="text-amberGold-300">গুরুত্বপূর্ণ প্রাতিষ্ঠানিক ডকুমেন্ট</strong> এবং <strong class="text-amberGold-300">সংবাদপত্রের অনলাইন অ্যাকাউন্ট</strong> প্রদান ও ব্যবহারের পূর্ণাঙ্গ নির্দেশনা বুঝিয়ে দেওয়া হবে।
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4">
+            <a href="#id-card-section"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-base bg-velvet-800/90 hover:bg-velvet-700 text-silk-50 border border-amberGold-400/40 transition-all">
+              <i data-lucide="id-card" class="w-5 h-5 text-amberGold-400"></i>
+              <span>সাংবাদিক ID Card ও ডকুমেন্ট নমুনা দেখুন</span>
+            </a>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#id-card-section"
-             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-base bg-velvet-800/85 hover:bg-velvet-700 text-silk-50 border border-amberGold-400/40 transition-all">
-            <i data-lucide="id-card" class="w-5 h-5 text-amberGold-400"></i>
-            <span>সাংবাদিক ID Card ও ডকুমেন্ট নমুনা দেখুন</span>
-          </a>
+        <!-- Field Journalist Feature Visual -->
+        <div class="lg:col-span-4">
+          <div class="bg-velvet-900/90 border-2 border-amberGold-400/60 rounded-3xl p-3 shadow-2xl">
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQBE--dH2mioebzU9VK2w4h7HiJEcrNbC7VQADfuEO9Gg0A-ShQSsiMA99fXSHiAb14F3kaq6j0v2A3KJs"
+                 alt="মাঠপর্যায়ে মাইক্রোফোন হাতে সংবাদ সংগ্রহরত সাংবাদিক"
+                 class="w-full h-56 object-cover rounded-2xl mb-3" />
+            <div class="px-2 pb-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amberGold-400/20 text-amberGold-300 text-xs font-bold mb-1">
+                মাঠপর্যায়ে সাংবাদিকতা
+              </span>
+              <h3 class="text-white font-bold text-base">জেলা, উপজেলা ও ইউনিয়ন প্রতিনিধি</h3>
+              <p class="text-silk-200/80 text-xs mt-1 leading-relaxed">
+                সরাসরি ঘটনাস্থল থেকে সংবাদ সংগ্রহ, ফটোকার্ড তৈরি ও নিউজরুমে প্রতিবেদন পাঠানোর সুযোগ।
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -336,7 +382,7 @@
   </section>
 
   <!-- ==================== 3. JOURNALIST ID CARD & OFFICIAL DOCUMENTS SAMPLE ==================== -->
-  <section id="id-card-section" class="py-16 sm:py-24 bg-silk-50 border-b border-silk-200">
+  <section id="id-card-section" class="py-16 sm:py-24 bg-silk-50/90 border-b border-silk-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-3xl mx-auto mb-14">
@@ -508,7 +554,7 @@
   </section>
 
   <!-- ==================== 4. MEDIA LAW, PRESS PROTECTION & LEGAL RIGHTS ==================== -->
-  <section id="media-law" class="py-16 sm:py-24 bg-silk-100 border-b border-silk-200">
+  <section id="media-law" class="py-16 sm:py-24 bg-silk-100/90 border-b border-silk-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-3xl mx-auto mb-14">
@@ -580,7 +626,7 @@
   </section>
 
   <!-- ==================== 5. SPECIAL BENEFITS FOR JOURNALISTS ==================== -->
-  <section id="benefits" class="py-16 sm:py-24 bg-silk-50 border-b border-silk-200">
+  <section id="benefits" class="py-16 sm:py-24 bg-silk-50/90 border-b border-silk-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-3xl mx-auto mb-14">
@@ -682,7 +728,7 @@
   </section>
 
   <!-- ==================== 6. AI TECHNOLOGY-DRIVEN AUTOMATIC NEWSROOM ==================== -->
-  <section id="ai-newsroom" class="py-16 sm:py-24 bg-silk-100">
+  <section id="ai-newsroom" class="py-16 sm:py-24 bg-silk-100/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-3xl mx-auto mb-14">
@@ -767,9 +813,9 @@
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberGold-400/20 text-amberGold-300 border border-amberGold-400/45 text-xs sm:text-sm font-bold mb-3">
           <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i> সহজ ও দ্রুত প্রক্রিয়া
         </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">আবেদন প্রক্রিয়া</h2>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">সাংবাদিক নিয়োগ আবেদন প্রক্রিয়া</h2>
         <p class="text-silk-100/85 text-base sm:text-lg">
-          মাত্র তিনটি সহজ ধাপ অনুসরণ করে দৈনিক রাষ্ট্র বার্তার সাংবাদিক প্রতিনিধি হিসেবে যুক্ত হোন:
+          প্রতিনিধিরা যেন সহজেই বুঝতে পারেন এটি সাংবাদিক নিয়োগ ফর্মের পোর্টাল, সেজন্য নিচের ৩টি ধাপ অনুসরণ করুন:
         </p>
       </div>
 
@@ -780,7 +826,7 @@
           </div>
           <h3 class="text-2xl font-bold text-amberGold-300 mb-3">আবেদন ফর্ম পূরণ</h3>
           <p class="text-silk-100 text-base sm:text-lg leading-relaxed">
-            Google Form-এর মাধ্যমে আপনার সঠিক তথ্য দিয়ে চূড়ান্ত আবেদন জমা দিন।
+            Google Form-এর মাধ্যমে আপনার সঠিক নাম, এলাকা, যোগাযোগ ও শিক্ষাগত/সাংবাদিকতা তথ্য দিয়ে চূড়ান্ত আবেদন জমা দিন।
           </p>
         </div>
 
@@ -790,7 +836,7 @@
           </div>
           <h3 class="text-2xl font-bold text-amberGold-300 mb-3">তথ্য যাচাইকরণ</h3>
           <p class="text-silk-100 text-base sm:text-lg leading-relaxed">
-            সম্পাদকীয় পর্ষদ কর্তৃক আপনার আবেদন ও প্রদত্ত তথ্য যাচাই করা হবে।
+            সম্পাদকীয় পর্ষদ কর্তৃক আপনার আবেদন ও প্রদত্ত তথ্য যাচাই করে প্রতিনিধি পদের অনুমোদন প্রক্রিয়া সম্পন্ন করা হবে।
           </p>
         </div>
 
@@ -800,7 +846,7 @@
           </div>
           <h3 class="text-2xl font-bold text-amberGold-300 mb-3">অ্যাকাউন্ট ও কার্ড প্রদান</h3>
           <p class="text-silk-100 text-base sm:text-lg leading-relaxed">
-            অনুমোদন সাপেক্ষে সাংবাদিক অ্যাকাউন্ট, পরিচয়পত্র ও প্রয়োজনীয় নির্দেশনা প্রদান করা হবে।
+            অনুমোদন সাপেক্ষে সাংবাদিক অনলাইন অ্যাকাউন্ট, QR প্রেস ID Card, নিয়োগ ডকুমেন্ট ও কাজের নিয়মাবলি বুঝিয়ে দেওয়া হবে।
           </p>
         </div>
       </div>
@@ -809,7 +855,7 @@
       <div class="text-center mt-12">
         <a href="https://forms.gle/ipdv2jRRCBfCdaKb7" target="_blank" rel="noopener noreferrer"
            class="btn-apply-glow inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-extrabold text-lg sm:text-xl">
-          <span class="relative z-10">এখনই ধাপ ১ সম্পন্ন করুন</span>
+          <span class="relative z-10">এখনই ধাপ ১ সম্পন্ন করুন (আবেদন ফর্ম)</span>
           <i data-lucide="arrow-up-right" class="w-5 h-5 stroke-[2.5] relative z-10"></i>
         </a>
       </div>
@@ -826,7 +872,7 @@
 
         <div class="relative z-10">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberGold-400/20 text-amberGold-300 border border-amberGold-400/45 text-xs sm:text-sm font-bold mb-5">
-            <i data-lucide="newspaper" class="w-4 h-4"></i> চূড়ান্ত আহ্বান
+            <i data-lucide="newspaper" class="w-4 h-4"></i> চূড়ান্ত আহ্বান — সাংবাদিক নিয়োগ ফর্ম
           </div>
 
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
@@ -834,7 +880,7 @@
           </h2>
 
           <p class="text-silk-100/90 text-lg sm:text-xl max-w-2xl mx-auto mb-9 leading-relaxed">
-            আপনার এলাকায় ঘটে যাওয়া গুরুত্বপূর্ণ সংবাদ ও জনস্বার্থসংশ্লিষ্ট ঘটনা তুলে ধরতে দৈনিক রাষ্ট্র বার্তার সঙ্গে যুক্ত হওয়ার আবেদন করুন।
+            আপনার এলাকায় ঘটে যাওয়া গুরুত্বপূর্ণ সংবাদ ও জনস্বার্থসংশ্লিষ্ট ঘটনা তুলে ধরতে দৈনিক রাষ্ট্র বার্তার সাংবাদিক প্রতিনিধি হিসেবে যুক্ত হওয়ার আবেদন ফর্মটি এখনই পূরণ করুন।
           </p>
 
           <!-- Final CTA Button (#8) -->
@@ -885,7 +931,7 @@
           </ul>
           <a href="https://forms.gle/ipdv2jRRCBfCdaKb7" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 text-amberGold-300 hover:text-amberGold-200 font-bold text-sm underline underline-offset-4">
-            <span>সরাসরি আবেদন ফর্ম খুলুন</span>
+            <span>সরাসরি সাংবাদিক আবেদন ফর্ম খুলুন</span>
             <i data-lucide="external-link" class="w-4 h-4"></i>
           </a>
         </div>
@@ -910,7 +956,7 @@
       <div class="bg-velvet-900 px-6 py-4 flex items-center justify-between border-b-2 border-amberGold-400">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-amberGold-300 animate-ping"></span>
-          <span class="text-amberGold-300 font-bold text-xs sm:text-sm tracking-wide">দৈনিক রাষ্ট্র বার্তা — বিশেষ বার্তা</span>
+          <span class="text-amberGold-300 font-bold text-xs sm:text-sm tracking-wide">দৈনিক রাষ্ট্র বার্তা — সাংবাদিক নিয়োগ বার্তা</span>
         </div>
         <button id="close-modal-btn" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-full bg-white/10 hover:bg-ruby-600 text-white flex items-center justify-center transition-colors">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -961,21 +1007,32 @@
     const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     const toBanglaNumber = (num) => String(num).padStart(2, '0').split('').map(d => banglaDigits[d] || d).join('');
 
-    // ==================== 1. YOUTUBE AUTOPLAY + AUTO UNMUTE ENGINE ====================
+    // ==================== 1. CONTINUOUS YOUTUBE AUTOPLAY + AUTO UNMUTE + ANTI-PAUSE ENGINE ====================
     let ytPlayer = null;
-    let audioUnlocked = false;
+    let userInteractedForAudio = false;
     const statusBadge = document.getElementById('audio-status-badge');
+    const forceSoundBtn = document.getElementById('force-sound-btn');
 
-    function enableVideoSound() {
-      if (!ytPlayer) return;
+    function updateSoundBadge(isAudible) {
+      if (!statusBadge) return;
+      statusBadge.textContent = isAudible ? 'সাউন্ড সক্রিয় (১০০%)' : 'সাউন্ড চালু করতে ক্লিক/টাচ করুন';
+    }
+
+    function ensureContinuousPlaybackAndSound() {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
       try {
-        ytPlayer.playVideo();
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        if (typeof ytPlayer.isMuted === 'function' && !ytPlayer.isMuted()) {
-          audioUnlocked = true;
-          statusBadge.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>সাউন্ড সক্রিয় (১০০%)</span>`;
-          lucide.createIcons();
+        const state = ytPlayer.getPlayerState();
+        if (state !== YT.PlayerState.PLAYING) {
+          ytPlayer.playVideo();
+        }
+        if (userInteractedForAudio) {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(100);
+          if (typeof ytPlayer.isMuted === 'function' && !ytPlayer.isMuted()) {
+            updateSoundBadge(true);
+          }
+        } else {
+          updateSoundBadge(false);
         }
       } catch (e) {}
     }
@@ -990,27 +1047,60 @@
           playlist: 'Zz_A4x22pPE',
           controls: 1,
           rel: 0,
-          playsinline: 1
+          playsinline: 1,
+          iv_load_policy: 3
         },
         events: {
           onReady: function (event) {
+            event.target.mute();
             event.target.playVideo();
-            setTimeout(enableVideoSound, 450);
+            setTimeout(ensureContinuousPlaybackAndSound, 500);
           },
           onStateChange: function (event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              enableVideoSound();
+            // If video ever pauses or ends, immediately resume playback
+            if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED || event.data === YT.PlayerState.CUED) {
+              setTimeout(() => {
+                try {
+                  event.target.playVideo();
+                  if (userInteractedForAudio) {
+                    event.target.unMute();
+                    event.target.setVolume(100);
+                  }
+                } catch (e) {}
+              }, 200);
+            } else if (event.data === YT.PlayerState.PLAYING && userInteractedForAudio) {
+              try {
+                event.target.unMute();
+                event.target.setVolume(100);
+                updateSoundBadge(true);
+              } catch (e) {}
             }
           }
         }
       });
     };
 
-    // Instant unmute on user's first touch, click, scroll, or keypress
+    // Continuous watchdog every 1.5s to guarantee video never stays paused
+    setInterval(ensureContinuousPlaybackAndSound, 1500);
+
+    // Resume playback & enable sound on tab visibility change or any user interaction
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        setTimeout(ensureContinuousPlaybackAndSound, 300);
+      }
+    });
+
+    function unlockAudioOnInteraction() {
+      userInteractedForAudio = true;
+      ensureContinuousPlaybackAndSound();
+    }
+
+    if (forceSoundBtn) {
+      forceSoundBtn.addEventListener('click', unlockAudioOnInteraction);
+    }
+
     ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        enableVideoSound();
-      }, { once: true, passive: true });
+      window.addEventListener(evt, unlockAudioOnInteraction, { once: true, passive: true });
     });
 
     // ==================== 2. CONTINUOUS RUNNING COUNTDOWN CLOCK ====================
@@ -1106,4 +1196,4 @@
     });
   </script>
 </body>
-  </html>
+</html>
